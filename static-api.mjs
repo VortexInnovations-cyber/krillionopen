@@ -54,8 +54,11 @@ export function createStaticApi({ read, write }) {
       }
 
       const runId = crypto.randomUUID();
+      const bank = await reviewData();
+      const prompts = today.prompts.map((prompt, index) => ({ ...prompt, answers: bank.prompts[index]?.answers || [] }));
       const state = {
         ...today,
+        prompts,
         runId,
         mode: practice ? 'practice' : 'daily',
         round: 0,
